@@ -1,0 +1,39 @@
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/data/site-config";
+
+/** Reusable closing CTA band. Every page passes its own copy. */
+export function FinalCTA({
+  title = "Have a Project in Mind? Let's Build It Together.",
+  description = `Tell us about your business requirements and development goals. Let's discuss how ${siteConfig.brandName} can help bring your ideas to life.`,
+  primary = { label: "Discuss Your Project", href: "/contact" },
+  secondary = { label: "Explore Our Services", href: "/services" },
+}: {
+  title?: string;
+  description?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string } | null;
+}) {
+  return (
+    <section aria-labelledby="cta-heading" className="bg-white py-16 sm:py-20">
+      <Container>
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-indigo-600 to-accent px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+          <div aria-hidden="true" className="absolute -left-20 -top-20 size-72 rounded-full bg-white/10 blur-2xl" />
+          <div aria-hidden="true" className="absolute -bottom-24 -right-16 size-80 rounded-full bg-white/10 blur-2xl" />
+          <div className="relative mx-auto max-w-2xl">
+            <h2 id="cta-heading" className="text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{title}</h2>
+            <p className="mt-5 text-pretty text-base leading-relaxed text-white/85 sm:text-lg">{description}</p>
+            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <ButtonLink href={primary.href} variant="light" arrow>{primary.label}</ButtonLink>
+              {secondary && (
+                <ButtonLink href={secondary.href} variant="ghost" className="!text-white hover:!text-white/80" arrow>
+                  {secondary.label}
+                </ButtonLink>
+              )}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
