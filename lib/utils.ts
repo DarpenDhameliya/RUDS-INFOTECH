@@ -9,11 +9,13 @@ export type ImageAsset = {
 };
 
 /**
- * Builds an Unsplash URL from a photo id. REPLACE LATER: swap any `unsplash(...)`
- * call in /data for `{ src: "/images/my-photo.jpg", alt: "..." }`.
+ * Local stock photo by Unsplash photo id. The photos were downloaded once into
+ * /public/images/stock (as WebP), so the site never calls Unsplash at runtime.
+ * REPLACE LATER: swap any `unsplash(...)` call in /data for `{ src: "/images/my-photo.webp", alt: "..." }`.
  */
-export function unsplash(id: string, width = 1600): string {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}`;
+export function unsplash(id: string, width?: number): string {
+  void width; // kept so existing calls keep working; the local file is already sized (1600px wide)
+  return `/images/stock/${id}.webp`;
 }
 
 export function slugify(value: string): string {

@@ -5,13 +5,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function AboutSection() {
   const { about } = company;
   return (
     <Section tone="surface" labelledBy="about-heading">
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <div>
+        <Reveal direction="left">
           <SectionHeading id="about-heading" align="left" eyebrow={about.eyebrow} title={about.heading} />
           <div className="mt-6 space-y-4 leading-relaxed text-muted">
             {about.paragraphs.map((p) => (<p key={p}>{p}</p>))}
@@ -29,9 +30,9 @@ export function AboutSection() {
           <div className="mt-9">
             <ButtonLink href="/about" arrow>More About Us</ButtonLink>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="relative pb-10">
+        <Reveal direction="right" delay={150} className="relative pb-10">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift">
             <Image src={aboutStudio.image.src} alt={aboutStudio.image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
@@ -48,7 +49,7 @@ export function AboutSection() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

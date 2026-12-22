@@ -6,10 +6,14 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Placeholder photos. Remove once you replace them with files in /public.
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
+    qualities: [75, 90],
+    // Serve AVIF where supported (smallest), WebP otherwise; cache optimized images for a year.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
+  },
+  async redirects() {
+    // The project was renamed from SmartClaim to Ecomtool.
+    return [{ source: "/work/smartclaim", destination: "/work/ecomtool", permanent: true }];
   },
   turbopack: {
     rules: {

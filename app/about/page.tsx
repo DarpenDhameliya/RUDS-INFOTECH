@@ -7,6 +7,7 @@ import { siteConfig } from "@/data/site-config";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -36,29 +37,31 @@ export default function AboutPage() {
 
       <Section labelledBy="story-heading">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
+          <Reveal direction="left">
             <SectionHeading id="story-heading" align="left" eyebrow="WHO WE ARE" title={`About ${siteConfig.brandName}`} />
             <div className="mt-6 space-y-4 leading-relaxed text-muted sm:text-lg">
               {about.paragraphs.map((p) => (<p key={p}>{p}</p>))}
             </div>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift">
+          </Reveal>
+          <Reveal direction="right" delay={150} className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift">
             <Image src={aboutStudio.image.src} alt={aboutStudio.image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
+          </Reveal>
         </div>
       </Section>
 
       <Section tone="surface" labelledBy="focus-heading">
         <SectionHeading id="focus-heading" eyebrow="OUR APPROACH" title="What Guides Our Work" />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {about.focusAreas.map((f) => (
-            <li key={f.title} className="rounded-3xl border border-line bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+          {about.focusAreas.map((f, i) => (
+            <Reveal as="li" key={f.title} direction={(["left", "up", "right"] as const)[i % 3]} delay={(i % 3) * 120}>
+              <div className="h-full rounded-3xl border border-line bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                 <Icon name={f.icon} className="size-6" />
               </span>
               <h3 className="mt-5 text-lg font-semibold text-ink">{f.title}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{f.text}</p>
-            </li>
+              </div>
+            </Reveal>
           ))}
         </ul>
       </Section>
@@ -94,14 +97,16 @@ export default function AboutPage() {
       <Section tone={team.length > 0 ? "white" : "surface"} labelledBy="values-heading">
         <SectionHeading id="values-heading" eyebrow="OUR VALUES" title="How We Work" />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {values.map((v) => (
-            <li key={v.title} className="rounded-3xl border border-line bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+          {values.map((v, i) => (
+            <Reveal as="li" key={v.title} direction={(["left", "up", "right"] as const)[i % 3]} delay={(i % 3) * 120}>
+              <div className="h-full rounded-3xl border border-line bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                 <Icon name={v.icon} className="size-6" />
               </span>
               <h3 className="mt-5 text-lg font-semibold text-ink">{v.title}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{v.text}</p>
-            </li>
+              </div>
+            </Reveal>
           ))}
         </ul>
       </Section>

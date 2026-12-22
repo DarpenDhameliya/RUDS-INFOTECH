@@ -3,13 +3,14 @@ import { hero } from "@/data/home";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HeroVisual } from "@/components/sections/HeroVisual";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function HeroSection() {
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-gradient-to-b from-surface to-white pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pt-40">
       <div aria-hidden="true" className="bg-grid absolute inset-0" />
       <Container className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
-        <div>
+        <Reveal direction="left">
           <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-brand shadow-sm sm:text-xs">
             <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
             {hero.eyebrow}
@@ -35,9 +36,11 @@ export function HeroSection() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <HeroVisual />
+        <Reveal direction="right" delay={200}>
+          <HeroVisual />
+        </Reveal>
       </Container>
     </section>
   );

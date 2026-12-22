@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/data/site-config";
+import { Reveal } from "@/components/ui/Reveal";
 
 /** Reusable closing CTA band. Every page passes its own copy. */
 export function FinalCTA({
@@ -17,7 +18,7 @@ export function FinalCTA({
   return (
     <section aria-labelledby="cta-heading" className="bg-white py-16 sm:py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-indigo-600 to-accent px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+        <Reveal direction="zoom" className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-indigo-600 to-accent px-6 py-16 text-center text-white sm:px-12 sm:py-20">
           <div aria-hidden="true" className="absolute -left-20 -top-20 size-72 rounded-full bg-white/10 blur-2xl" />
           <div aria-hidden="true" className="absolute -bottom-24 -right-16 size-80 rounded-full bg-white/10 blur-2xl" />
           <div className="relative mx-auto max-w-2xl">
@@ -32,7 +33,7 @@ export function FinalCTA({
               )}
             </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

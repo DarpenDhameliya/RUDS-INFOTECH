@@ -269,11 +269,11 @@ export function ProjectVisual({
 }
 
 /** Card thumbnail / hero: real screenshot when provided, otherwise the first illustrative mockup. */
-export function ProjectMedia({ project, className, priority }: { project: Project; className?: string; priority?: boolean }) {
+export function ProjectMedia({ project, className, priority, sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" }: { project: Project; className?: string; priority?: boolean; sizes?: string }) {
   if (project.thumbnail) {
     return (
       <div className={cn("relative aspect-[16/10] overflow-hidden bg-surface", className)}>
-        <Image src={project.thumbnail.src} alt={project.thumbnail.alt} fill priority={priority} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Image src={project.thumbnail.src} alt={project.thumbnail.alt} fill priority={priority} quality={90} sizes={sizes} className="object-cover" />
       </div>
     );
   }

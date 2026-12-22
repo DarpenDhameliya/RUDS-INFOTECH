@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function FeaturedProjects() {
   return (
@@ -17,9 +18,9 @@ export function FeaturedProjects() {
       <div className="mt-12">
         <ProjectGrid projects={getFeaturedProjects()} />
       </div>
-      <div className="mt-12 text-center">
+      <Reveal direction="up" className="mt-12 text-center">
         <ButtonLink href="/work" variant="secondary" arrow>Explore All Projects</ButtonLink>
-      </div>
+      </Reveal>
     </Section>
   );
 }

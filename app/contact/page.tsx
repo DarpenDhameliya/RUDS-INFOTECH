@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us — Start Your Project",
@@ -26,11 +27,11 @@ export default function ContactPage() {
       />
       <Section labelledBy="inquiry-heading" className="!pt-12">
         <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
-          <div>
+          <Reveal direction="left">
             <h2 id="inquiry-heading" className="sr-only">Project inquiry form</h2>
             <ContactForm />
-          </div>
-          <aside aria-labelledby="details-heading" className="h-fit rounded-3xl border border-line bg-surface p-7 sm:p-8">
+          </Reveal>
+          <Reveal as="aside" direction="right" delay={150} aria-labelledby="details-heading" className="h-fit rounded-3xl border border-line bg-surface p-7 sm:p-8">
             <h2 id="details-heading" className="text-xl font-bold">Contact details</h2>
             <ul className="mt-6 space-y-5 text-sm">
               <li className="flex items-start gap-4">
@@ -54,7 +55,7 @@ export default function ContactPage() {
                 </div>
               </li>
             </ul>
-          </aside>
+          </Reveal>
         </div>
       </Section>
     </>

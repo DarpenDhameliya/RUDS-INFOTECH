@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function SectionHeading({
   eyebrow,
@@ -18,12 +19,12 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
+    <Reveal direction="up" className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && <p className="text-xs font-semibold tracking-[0.2em] text-brand">{eyebrow}</p>}
       <Tag id={id} className="mt-3 text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
         {title}
       </Tag>
       {description && <p className="mt-5 text-pretty text-base leading-relaxed text-muted sm:text-lg">{description}</p>}
-    </div>
+    </Reveal>
   );
 }

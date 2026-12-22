@@ -71,3 +71,36 @@ details > summary::-webkit-details-marker { display: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Page-change transition (see app/template.tsx). Reduced-motion users get none (rule above). */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---- Scroll reveal (components/ui/Reveal.tsx) ----
+   Only active with JavaScript + no reduced-motion preference, so content is never left hidden. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --rx: 0px;
+    --ry: 0px;
+    --rs: 1;
+    opacity: 0;
+    transform: translate3d(var(--rx), var(--ry), 0) scale(var(--rs));
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0ms),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0ms);
+  }
+  [data-reveal="up"] { --ry: 40px; }
+  [data-reveal="down"] { --ry: -40px; }
+  [data-reveal="left"] { --rx: -56px; }
+  [data-reveal="right"] { --rx: 56px; }
+  [data-reveal="zoom"] { --rs: 0.94; --ry: 20px; }
+  [data-reveal][data-visible] { opacity: 1; transform: none; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  [data-reveal="left"] { --rx: -24px; }
+  [data-reveal="right"] { --rx: 24px; }
+  [data-reveal="up"] { --ry: 28px; }
+}

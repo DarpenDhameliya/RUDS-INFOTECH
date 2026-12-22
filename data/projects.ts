@@ -79,22 +79,24 @@ export interface Project {
   gallery?: ImageAsset[];
   /** Illustrative mockups; the first one is used as the card thumbnail + hero visual. */
   mockups: MockupKind[];
+  /** Set false to hide the "Interface Concepts" mockup gallery on the detail page (thumbnail/hero still use mockups[0]). */
+  showMockupGallery?: boolean;
   seo: { title: string; description: string };
 }
 
 export const projects: Project[] = [
   {
-    id: "smartclaim",
-    slug: "smartclaim",
+    id: "ecomtool",
+    slug: "ecomtool",
     engagement: "Selected project experience",
-    title: "SmartClaim",
+    title: "Ecomtool",
     tagline: "Full-Stack Claims Management Platform",
     category: "SaaS Application / Full-Stack Web Application",
     shortDescription:
       "A full-stack platform featuring claim automation, subscription billing, administrative analytics and Chrome Extension integration.",
     overviewTitle: "Project Introduction",
     overview: [
-      "SmartClaim is a full-stack claim management platform designed to help Meesho sellers create, manage and track their claims through a centralized application.",
+      "Ecomtool is a full-stack claim management platform designed to help Meesho sellers create, manage and track their claims through a centralized application.",
       "The platform provides a responsive, multi-theme customer portal with claim management, proof image uploads, claim tracking and subscription management.",
       "It also includes an administrative dashboard and a Chrome Extension that integrates with the Meesho seller panel to simplify claim generation and data synchronization.",
     ],
@@ -103,7 +105,8 @@ export const projects: Project[] = [
     visibility: "public",
     featured: true,
     filters: ["live", "fullstack"],
-    liveUrl: "https://smartclaim.in/",
+    thumbnail: { src: "/images/projects/ecomtool.webp", alt: "Ecomtool website: One Platform to Recover Losses and Scale Your Ecommerce Business" },
+    liveUrl: "https://ecomtool.in/",
     liveLabel: "Visit Live Project",
     accessNote:
       "The public website is online. Account-based areas such as the customer portal and admin dashboard are not publicly accessible.",
@@ -117,87 +120,13 @@ export const projects: Project[] = [
       "Payment and Google API integrations",
       "Production server, SSL and domain setup",
     ],
-    sections: [
-      {
-        title: "Platform Overview",
-        body: "SmartClaim brings claim creation, tracking, subscriptions and administration together in one centralized application, connected to the Meesho seller panel through a Chrome Extension.",
-        points: [
-          "Customer portal for sellers",
-          "Administrative dashboard for monitoring and management",
-          "Chrome Extension integrated with the Meesho seller panel",
-        ],
-      },
-      {
-        title: "Customer Portal",
-        body: "A responsive, multi-theme portal where sellers manage their claims and subscription.",
-        points: [
-          "Responsive customer portal with multiple themes",
-          "Creating and managing Meesho claims",
-          "Proof image uploads through Google API integration",
-          "Claim status tracking",
-          "Subscription management",
-          "Razorpay billing",
-          "Automated GST invoice generation",
-        ],
-      },
-      {
-        title: "Admin Dashboard",
-        body: "An administrative dashboard for monitoring activity and managing the platform.",
-        points: [
-          "Graphical analytics dashboards",
-          "User analytics by state and city",
-          "Claim activity monitoring",
-          "Notification management",
-          "Invoice downloads",
-          "Subscription reporting",
-          "User management",
-          "Meesho account mapping",
-        ],
-      },
-      {
-        title: "Chrome Extension",
-        body: "A Chrome Extension that works with the Meesho seller panel to reduce manual effort.",
-        points: [
-          "Integrates with the Meesho seller panel",
-          "Automates claim generation using order information",
-          "Integrates proof image uploads",
-          "Synchronizes claim data with the main application",
-        ],
-      },
-      {
-        title: "Database and Backend Architecture",
-        body: "A relational PostgreSQL architecture behind a Node.js backend exposing REST APIs.",
-        points: [
-          "Relational database architecture on PostgreSQL",
-          "Relational tables for application data",
-          "Optimized database indexes",
-          "SQL views for efficient querying",
-        ],
-      },
-      {
-        title: "Payment and Google API Integrations",
-        body: "Third-party integrations that support billing and proof storage.",
-        points: [
-          "Razorpay integration for subscription billing",
-          "Automated GST invoice generation",
-          "Google API Integration: integrated Google API functionality to support proof image uploads and application workflows.",
-        ],
-      },
-      {
-        title: "Deployment and Infrastructure",
-        points: [
-          "Production server configuration",
-          "SSL / HTTPS configuration",
-          "Domain setup",
-          "Production application hosting",
-        ],
-      },
-    ],
+    sections: [],
     mockups: ["portal", "analytics", "extension"],
+    showMockupGallery: false,
     seo: {
-      title: "SmartClaim Case Study | Full-Stack Web Application Development",
+      title: "Ecomtool Case Study | Full-Stack Web Application Development",
       description:
-        "Case study of SmartClaim, a full-stack claim management platform for Meesho sellers with a customer portal, admin dashboard, Razorpay billing and a Chrome Extension.",
+        "Case study of Ecomtool, a full-stack claim management platform for Meesho sellers with a customer portal, admin dashboard, Razorpay billing and a Chrome Extension.",
     },
   },
   {
@@ -220,62 +149,20 @@ export const projects: Project[] = [
     visibility: "public",
     featured: true,
     filters: ["live", "business"],
+    thumbnail: { src: "/images/projects/testwatt.webp", alt: "TestWatt website: Know your backup power will carry the load" },
     liveUrl: "https://www.testwatt.com/",
     liveLabel: "Visit Live Website",
     role: "End-to-End Website Development and Production Deployment",
-    // technologies intentionally omitted: the stack has not been confirmed.
+    technologies: ["Next.js"],
     responsibilities: [
       "Website creation from the initial stage",
       "Presentation of services, product information and contact / inquiry sections",
       "Production deployment",
     ],
     sections: [
-      {
-        title: "Business Requirements",
-        body: "The website needed to explain a technical, industrial business clearly to visitors.",
-        points: [
-          "Present load bank testing and critical power services",
-          "Provide product information and service details",
-          "Explain industry applications",
-          "Give visitors a way to make a business inquiry",
-        ],
-      },
-      {
-        title: "Website Structure",
-        body: "The website is organized into focused sections so visitors can find the information they need.",
-        points: [
-          "Load Bank Testing",
-          "Repairs and Servicing",
-          "Load Bank Upgrades",
-          "Training and Troubleshooting",
-          "Product Information",
-          "P100 Load Bank Product Details",
-          "Technical Specifications",
-          "Industry Applications",
-          "Contact and Business Inquiry",
-        ],
-      },
-      {
-        title: "Service Presentation",
-        body: "Services are presented individually so each one is easy to understand.",
-        points: [
-          "Backup power system testing",
-          "Load bank repairs and maintenance",
-          "Equipment upgrades",
-          "Training and technical troubleshooting",
-        ],
-      },
-      {
-        title: "Product Information Presentation",
-        body: "Product content helps visitors understand the company's solutions.",
-        points: ["P100 Load Bank product details", "Technical specifications", "Industry applications"],
-      },
-      {
-        title: "Responsive Design",
-        body: "The website is designed to present its service and product content on desktop, tablet and mobile screens.",
-      },
     ],
     mockups: ["industrial", "corporate"],
+    showMockupGallery: false,
     seo: {
       title: "TestWatt Website Development | Project Case Study",
       description:
@@ -301,6 +188,7 @@ export const projects: Project[] = [
     visibility: "public",
     featured: true,
     filters: ["live", "business", "fullstack"],
+    thumbnail: { src: "/images/projects/softstorm-technosys.webp", alt: "SoftStorm Technosys website home page" },
     liveUrl: "https://softstorm.in/",
     liveLabel: "Visit Live Website",
     role: "Full-Stack Web Development",
@@ -318,35 +206,9 @@ export const projects: Project[] = [
       "Created CRUD operations",
       "Worked on responsive website functionality",
     ],
-    sections: [
-      {
-        title: "Website Structure",
-        body: "A corporate website for a software services company with responsive layouts, intuitive navigation and an organized user experience.",
-      },
-      {
-        title: "Frontend Development",
-        body: "The frontend was built with React.js and uses Redux for state management.",
-        points: ["React.js interface", "Redux state management", "Responsive website functionality"],
-      },
-      {
-        title: "Backend Development",
-        body: "A Node.js backend manages application data and exposes CRUD operations.",
-        points: ["Node.js backend functionality", "Data management", "CRUD operations"],
-      },
-      {
-        title: "Database Integration",
-        body: "MongoDB is integrated as the database for the application's data.",
-      },
-      {
-        title: "Authentication",
-        body: "Authentication functionality was developed as part of the backend.",
-      },
-      {
-        title: "Image and Email Functionality",
-        points: ["Image handling", "Email functionality"],
-      },
-    ],
+    sections: [    ],
     mockups: ["corporate", "admin"],
+    showMockupGallery: false,
     seo: {
       title: "SoftStorm Technosys Website | Full-Stack Development",
       description:
@@ -387,31 +249,9 @@ export const projects: Project[] = [
       "Developed administrative controls",
       "Node.js backend development and MySQL database integration",
     ],
-    sections: [
-      {
-        title: "Student Panel",
-        body: "The student-facing side of the platform.",
-        points: ["Examination functionality", "Mock-test features", "Student interaction flows", "Wallet functionality"],
-      },
-      {
-        title: "Examination and Mock Tests",
-        body: "Students can attempt exams and mock tests in an organized environment, while administrators manage them from the admin panel.",
-      },
-      {
-        title: "Wallet Management",
-        body: "Wallet functionality for students, with management on the administrator side.",
-        points: ["Student wallet functionality", "Withdrawal-related functionality for eligible students", "Wallet management for administrators"],
-      },
-      {
-        title: "Admin Dashboard",
-        points: ["Examination management", "Mock-test management", "Wallet management", "Administrative controls"],
-      },
-      {
-        title: "Backend and Database",
-        points: ["Node.js backend development", "MySQL database integration", "React and Redux frontend development"],
-      },
-    ],
+    sections: [],
     mockups: ["exam", "admin"],
+    showMockupGallery: false,
     seo: {
       title: "Kracknow Examination Platform | Full-Stack Web Development",
       description:
@@ -448,32 +288,7 @@ export const projects: Project[] = [
       "Implemented functionality for managing property-related information",
       "Worked on structured data and document management workflows",
     ],
-    sections: [
-      {
-        title: "Property Information Management",
-        body: "A structured system for organizing property details in a centralized application.",
-      },
-      {
-        title: "Tax Information",
-        body: "Tax information related to properties is organized alongside the other property records.",
-      },
-      {
-        title: "Document Management",
-        body: "Important property documents are kept organized and accessible.",
-      },
-      {
-        title: "Frontend Development",
-        body: "The user interface was developed with React.js.",
-      },
-      {
-        title: "Backend Development",
-        body: "Application functionality for managing property-related information was built with Node.js.",
-      },
-      {
-        title: "Database Integration",
-        body: "PostgreSQL is integrated for structured data storage.",
-      },
-    ],
+    sections: [],
     mockups: ["property", "admin"],
     seo: {
       title: "Realtime Conveyancer Property Management App | Full-Stack Development",
@@ -513,32 +328,7 @@ export const projects: Project[] = [
       "Worked on responsive layouts",
       "Implemented SEO-friendly website functionality",
     ],
-    sections: [
-      {
-        title: "Gaming Platform",
-        body: "A gaming website that provides a collection of games to visitors.",
-      },
-      {
-        title: "Responsive User Experience",
-        body: "Games are accessible across desktop, tablet and mobile devices, with responsive layouts.",
-      },
-      {
-        title: "Admin Panel",
-        body: "An administrative panel for managing games and website content.",
-      },
-      {
-        title: "Game Management",
-        body: "Game management functionality lets administrators manage the games on the platform.",
-      },
-      {
-        title: "SEO-Friendly Development",
-        body: "The application was developed with SEO-friendly website functionality using Next.js.",
-      },
-      {
-        title: "Database Integration",
-        body: "MongoDB is integrated for application data, with API functionality created in Next.js.",
-      },
-    ],
+    sections: [],
     mockups: ["gaming", "admin"],
     seo: {
       title: "ZopiGames Gaming Website | Next.js Development",

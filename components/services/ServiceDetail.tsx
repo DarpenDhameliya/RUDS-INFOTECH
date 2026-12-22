@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/Reveal";
 
 /** One detailed service block. `reverse` flips image/text sides for visual rhythm. */
 export function ServiceDetail({ service, reverse, tone }: { service: Service; reverse: boolean; tone: "white" | "surface" }) {
@@ -13,7 +14,7 @@ export function ServiceDetail({ service, reverse, tone }: { service: Service; re
   return (
     <Section id={service.slug} tone={tone} labelledBy={headingId} className="scroll-mt-16 !py-16 sm:!py-20">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-        <div className={cn(reverse && "lg:order-2")}>
+        <Reveal direction={reverse ? "right" : "left"} className={cn(reverse && "lg:order-2")}>
           <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-accent text-white shadow-lg shadow-brand/25">
             <Icon name={service.icon} className="size-6" />
           </span>
@@ -40,14 +41,14 @@ export function ServiceDetail({ service, reverse, tone }: { service: Service; re
           <div className="mt-8">
             <ButtonLink href="/contact" arrow>Discuss This Service</ButtonLink>
           </div>
-        </div>
+        </Reveal>
 
-        <div className={cn("relative", reverse && "lg:order-1")}>
+        <Reveal direction={reverse ? "left" : "right"} delay={150} className={cn("relative", reverse && "lg:order-1")}>
           <div aria-hidden="true" className={cn("absolute -inset-3 -z-0 rounded-[2rem] bg-gradient-to-br from-brand/15 to-accent/10", reverse ? "-rotate-2" : "rotate-2")} />
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-lift">
             <Image src={service.image.src} alt={service.image.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

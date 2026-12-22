@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getProject, getRelatedProjects, projects } from "@/data/projects";
 import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
@@ -30,7 +31,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function ProjectPage({ params }: Props) {
+export default function ProjectPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+      <ProjectContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectContent({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -63,7 +72,7 @@ export default async function ProjectPage({ params }: Props) {
       <ProjectDetails project={project} />
 
       {related.length > 0 && (
-        <Section labelledBy="related-heading">
+        <Section tone="surface" labelledBy="related-heading">
           <SectionHeading id="related-heading" eyebrow="MORE WORK" title="Related Projects" />
           <div className="mt-12">
             <ProjectGrid projects={related} />

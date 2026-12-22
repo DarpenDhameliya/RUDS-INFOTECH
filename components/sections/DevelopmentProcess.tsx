@@ -1,6 +1,7 @@
 import { developmentProcess } from "@/data/home";
 import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
 
 /** Horizontal timeline on desktop, vertical on mobile. */
 export function DevelopmentProcess() {
@@ -12,7 +13,7 @@ export function DevelopmentProcess() {
         {steps.map((step, i) => {
           const last = i === steps.length - 1;
           return (
-            <li key={step.title} className="relative flex gap-5 lg:block lg:text-center">
+            <Reveal as="li" key={step.title} direction="up" delay={i * 130} className="relative flex gap-5 lg:block lg:text-center">
               {/* connector: vertical on mobile, horizontal on desktop */}
               {!last && (
                 <span
@@ -27,7 +28,7 @@ export function DevelopmentProcess() {
                 <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{step.text}</p>
               </div>
-            </li>
+            </Reveal>
           );
         })}
       </ol>
