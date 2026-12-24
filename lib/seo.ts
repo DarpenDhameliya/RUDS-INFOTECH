@@ -63,6 +63,11 @@ export function organizationJsonLd() {
     url: absoluteUrl("/"),
     description: siteConfig.description,
     slogan: siteConfig.tagline,
+    email: siteConfig.email,
+    contactPoint: [
+      { "@type": "ContactPoint", contactType: "sales", email: siteConfig.email, availableLanguage: ["English"], url: absoluteUrl("/contact") },
+    ],
+    areaServed: ["India", "United States", "United Kingdom", "Canada", "Australia"],
     knowsAbout: ["Web development", "Full-stack web applications", "Custom software", "REST APIs", "E-commerce development"],
     ...(sameAs().length ? { sameAs: sameAs() } : {}),
   };

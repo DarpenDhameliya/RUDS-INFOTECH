@@ -24,6 +24,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   applicationName: siteConfig.studioName,
+  authors: [{ name: siteConfig.brandName, url: siteConfig.siteUrl }],
+  creator: siteConfig.brandName,
+  publisher: siteConfig.brandName,
+  category: "technology",
+  formatDetection: { telephone: false, email: false, address: false },
   title: {
     default: siteConfig.seo.defaultTitle,
     template: siteConfig.seo.titleTemplate,

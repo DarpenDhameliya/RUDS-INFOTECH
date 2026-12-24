@@ -9,6 +9,8 @@ const staticRoutes: Array<{ path: string; priority: number }> = [
   { path: "/work", priority: 0.9 },
   { path: "/contact", priority: 0.8 },
   { path: "/about", priority: 0.7 },
+  { path: "/privacy-policy", priority: 0.3 },
+  { path: "/terms-and-conditions", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

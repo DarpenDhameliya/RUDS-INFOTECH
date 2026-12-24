@@ -16,9 +16,9 @@ export const siteConfig = {
   tagline: "Building Digital Solutions That Move Businesses Forward.",
   description: "Rud's Infotech provides modern software development and digital solutions for businesses.",
 
-  // REPLACE: your production domain (no trailing slash). Used for canonical URLs,
-  // sitemap, robots and Open Graph. Can also be set via NEXT_PUBLIC_SITE_URL.
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com",
+  // Production domain (no trailing slash). Used for canonical URLs, sitemap, robots, Open Graph and
+  // structured data. Override with NEXT_PUBLIC_SITE_URL once you move to a custom domain.
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ruds-infotech.vercel.app").replace(/\/+$/, ""),
 
   email: "dkdhameliya.work@gmail.com",
   /**
@@ -55,10 +55,10 @@ export const siteConfig = {
     { label: "Business Software Solutions", href: "/services#business-software-solutions" },
   ],
 
-  // REPLACE: real legal pages when they exist (placeholders for now).
+  // Footer legal links (pages live in app/privacy-policy and app/terms-and-conditions; text in data/legal.ts).
   legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
   ],
 
   seo: {

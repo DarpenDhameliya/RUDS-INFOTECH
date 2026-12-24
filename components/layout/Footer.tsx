@@ -64,7 +64,7 @@ export function Footer() {
           <p>
             © <CurrentYear /> {siteConfig.studioName}. All rights reserved.
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {siteConfig.legal.map((l) => (
               <li key={l.label}><Link href={l.href} className={linkClass}>{l.label}</Link></li>
             ))}
