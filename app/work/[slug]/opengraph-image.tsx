@@ -19,7 +19,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div
         style={{
           width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center",
-          padding: 80, background: "linear-gradient(135deg, #4F46E5 0%, #2563EB 100%)", color: "white",
+          padding: 80, background: "linear-gradient(135deg, #007c87 0%, #0f1c1f 100%)", color: "white",
         }}
       >
         <div style={{ fontSize: 30, opacity: 0.85 }}>{project?.statusLabel ?? "Case Study"}</div>

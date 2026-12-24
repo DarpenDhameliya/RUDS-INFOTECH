@@ -54,7 +54,7 @@ export default function AboutPage() {
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {about.focusAreas.map((f, i) => (
             <Reveal as="li" key={f.title} direction={(["left", "up", "right"] as const)[i % 3]} delay={(i % 3) * 120}>
-              <div className="h-full rounded-3xl border border-line bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <div className="h-full rounded-3xl border border-line bg-card p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                 <Icon name={f.icon} className="size-6" />
               </span>
@@ -73,12 +73,12 @@ export default function AboutPage() {
           <SectionHeading id="team-heading" eyebrow="OUR TEAM" title="The People Behind Our Solutions" />
           <div className="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
             {team.map((m) => (
-              <article key={m.name} className="rounded-3xl border border-line bg-white p-8 shadow-card">
+              <article key={m.name} className="rounded-3xl border border-line bg-card p-8 shadow-card">
                 <div className="flex items-center gap-5">
                   {m.image ? (
                     <Image src={m.image.src} alt={m.image.alt} width={96} height={96} className="size-24 rounded-2xl object-cover" />
                   ) : (
-                    <div aria-hidden="true" className="flex size-24 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-accent text-3xl font-bold text-white">
+                    <div aria-hidden="true" className="flex size-24 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-solid to-accent-deep text-3xl font-bold text-on-brand">
                       {initials(m.name)}
                     </div>
                   )}
@@ -99,7 +99,7 @@ export default function AboutPage() {
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {values.map((v, i) => (
             <Reveal as="li" key={v.title} direction={(["left", "up", "right"] as const)[i % 3]} delay={(i % 3) * 120}>
-              <div className="h-full rounded-3xl border border-line bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <div className="h-full rounded-3xl border border-line bg-card p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                 <Icon name={v.icon} className="size-6" />
               </span>

@@ -34,7 +34,7 @@ function LiveLink({ project, className }: { project: Project; className?: string
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn("group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-dark", className)}
+        className={cn("group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-solid to-accent-deep text-on-brand px-6 py-3 text-sm font-semibold shadow-lg shadow-brand-solid/30 transition hover:-translate-y-0.5 hover:brightness-110", className)}
       >
         {project.liveLabel ?? "Visit Live Website"}
         <ExternalLink className="size-4" aria-hidden="true" />
@@ -43,7 +43,7 @@ function LiveLink({ project, className }: { project: Project; className?: string
     );
   }
   return (
-    <span className={cn("inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-100 px-6 py-3 text-sm font-semibold text-slate-700", className)}>
+    <span className={cn("inline-flex items-center justify-center gap-2 rounded-full border border-line bg-card px-6 py-3 text-sm font-semibold text-muted", className)}>
       <Lock className="size-4" aria-hidden="true" /> Private Project
     </span>
   );
@@ -61,7 +61,7 @@ export function ProjectDetails({ project }: { project: Project }) {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-surface pt-28 sm:pt-36">
+      <section className="relative overflow-hidden bg-surface/70 pt-28 sm:pt-36">
         <div aria-hidden="true" className="bg-grid absolute inset-0" />
         <Container className="relative pb-10 sm:pb-12">
           <Link href="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-brand">
@@ -82,18 +82,18 @@ export function ProjectDetails({ project }: { project: Project }) {
       </section>
 
       {/* Image band: top half sits on the hero shade, bottom half on the page's white, so it bridges the two. */}
-      <div className="bg-gradient-to-b from-surface from-50% to-white to-50%">
+      <div className="bg-gradient-to-b from-surface/70 from-50% to-transparent to-50%">
         <Container>
-          <Reveal direction="zoom" className="overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-lift">
+          <Reveal direction="zoom" className="overflow-hidden rounded-[1.75rem] border border-line bg-card shadow-lift">
             {project.thumbnail && (
-              <div className="flex items-center gap-3 border-b border-line bg-slate-50 px-4 py-3">
+              <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3">
                 <span className="flex gap-1.5" aria-hidden="true">
                   <span className="size-3 rounded-full bg-[#ff5f57]" />
                   <span className="size-3 rounded-full bg-[#febc2e]" />
                   <span className="size-3 rounded-full bg-[#28c840]" />
                 </span>
                 {project.liveUrl && (
-                  <span className="min-w-0 flex-1 truncate rounded-full border border-line bg-white px-4 py-1 text-center text-xs text-muted">
+                  <span className="min-w-0 flex-1 truncate rounded-full border border-line bg-card px-4 py-1 text-center text-xs text-muted">
                     {new URL(project.liveUrl).hostname}
                   </span>
                 )}
@@ -190,7 +190,7 @@ export function ProjectDetails({ project }: { project: Project }) {
               <h2 className="mt-2 text-3xl font-bold tracking-tight">Technology Stack</h2>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {project.technologies.map((t, ti) => (
-                  <Reveal as="li" key={t} direction="up" delay={250 + ti * 70} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-card">
+                  <Reveal as="li" key={t} direction="up" delay={250 + ti * 70} className="flex items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 shadow-card">
                     <span className="flex size-9 items-center justify-center rounded-xl bg-brand/10 text-brand"><Icon name={technologyIcons[t] ?? "code"} className="size-5" /></span>
                     <span className="text-sm font-semibold text-ink">{t}</span>
                   </Reveal>
@@ -203,7 +203,7 @@ export function ProjectDetails({ project }: { project: Project }) {
 
       {/* Live website / private status */}
       <Section labelledBy="live-heading" className="!py-14 sm:!py-16">
-        <Reveal direction="zoom" className="mx-auto max-w-3xl rounded-3xl border border-line bg-white p-8 text-center shadow-card sm:p-10">
+        <Reveal direction="zoom" className="mx-auto max-w-3xl rounded-3xl border border-line bg-card p-8 text-center shadow-card sm:p-10">
           <h2 id="live-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">{project.liveUrl ? "Live Website" : "Private Project"}</h2>
           <p className="mt-3 leading-relaxed text-muted">
             {project.accessNote ?? (project.liveUrl ? "This project is publicly accessible online." : "")}

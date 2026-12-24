@@ -22,7 +22,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("py-20 sm:py-24 lg:py-28", tone === "surface" ? "bg-surface" : "bg-white", className)}
+      className={cn("py-20 sm:py-24 lg:py-28", tone === "surface" ? "border-y border-line/60 bg-surface" : "bg-transparent", className)}
     >
       <Container>{children}</Container>
     </section>

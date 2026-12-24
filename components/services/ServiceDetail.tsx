@@ -15,7 +15,7 @@ export function ServiceDetail({ service, reverse, tone }: { service: Service; re
     <Section id={service.slug} tone={tone} labelledBy={headingId} className="scroll-mt-16 !py-16 sm:!py-20">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
         <Reveal direction={reverse ? "right" : "left"} className={cn(reverse && "lg:order-2")}>
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-accent text-white shadow-lg shadow-brand/25">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-solid to-accent-deep text-on-brand shadow-lg shadow-brand/25">
             <Icon name={service.icon} className="size-6" />
           </span>
           <h2 id={headingId} className="mt-5 text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl">{service.title}</h2>

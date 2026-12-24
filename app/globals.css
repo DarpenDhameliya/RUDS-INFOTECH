@@ -4,19 +4,26 @@
    Design tokens — change colours / fonts here and the whole site follows.
 ------------------------------------------------------------------- */
 @theme {
-  --color-ink: #111827;
-  --color-muted: #64748b;
-  --color-line: #e5e7eb;
-  --color-surface: #f6f8fc;
-  --color-navy: #0b1f4b;
-  --color-brand: #4f46e5;
-  --color-brand-dark: #4338ca;
-  --color-accent: #2563eb;
+  /* White theme with a teal accent. Change these and the whole site follows. */
+  --color-page: #ffffff;        /* page background */
+  --color-surface: #f5f7f6;     /* alternate section background */
+  --color-card: #ffffff;        /* cards, inputs, panels */
+  --color-ink: #0b0f10;         /* main text */
+  --color-muted: #5b6469;       /* secondary text */
+  --color-line: #e6e8e6;        /* borders */
+  --color-navy: #0f1c1f;
+  --color-brand: #00757f;       /* teal: links, highlights */
+  --color-brand-solid: #007c87; /* teal for filled buttons (white text on top) */
+  --color-brand-dark: #005f68;
+  --color-accent: #00a3ad;      /* bright teal */
+  --color-accent-deep: #0a8f99; /* teal end of filled gradients */
+  --color-on-brand: #ffffff;    /* text on teal fills */
+  --color-deep: #0f1c1f;        /* dark showcase panels / stats band */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px -12px rgb(17 24 39 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(17 24 39 / 0.04), 0 24px 48px -20px rgb(79 70 229 / 0.28);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 28px -14px rgb(0 0 0 / 0.14);
+  --shadow-lift: 0 0 0 1px color-mix(in srgb, var(--color-brand) 22%, transparent), 0 26px 56px -24px color-mix(in srgb, var(--color-brand-solid) 40%, transparent);
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 9s ease-in-out infinite reverse;
@@ -29,12 +36,13 @@
 
 html {
   color-scheme: light;
+  background: var(--color-page);
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
 body {
-  background: #fff;
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -48,59 +56,71 @@ body {
 }
 
 ::selection {
-  background: rgb(79 70 229 / 0.18);
+  background: rgb(0 124 135 / 0.22);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(17 24 39 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(17 24 39 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%);
+/* Scope for the illustrated laptop and mockups (kept light inside dark showcase panels) */
+.theme-light {
+  --color-ink: #1c1917;
+  --color-muted: #78716c;
+  --color-line: #e7e5e4;
+  --color-surface: #faf7f0;
+  --color-card: #ffffff;
+  --color-brand: var(--color-brand-solid);
+  --color-accent: var(--color-accent-deep);
 }
 
-/* FAQ accordion (native <details>) */
-details > summary { list-style: none; }
-details > summary::-webkit-details-marker { display: none; }
+/* ---- Interactive effects (components/effects/*) ---- */
+.tilt {
+  --tilt-x: 0deg; --tilt-y: 0deg; --mx: 50%; --my: 50%;
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.tilt[data-tilt="glow"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgb(255 255 255 / 0.55), transparent 45%),
+              radial-gradient(520px circle at var(--mx) var(--my), color-mix(in srgb, var(--color-brand) 14%, transparent), transparent 60%);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.3s;
+}
+@media (hover: hover) { .tilt[data-tilt="glow"]:hover::after { opacity: 1; } }
+
+/* Shine sweep across buttons on hover */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.btn-shine:hover::before { transform: translateX(120%); transition: transform 0.7s ease; }
+
+/* Animated gradient text */
+.text-shimmer { background-size: 200% auto; animation: shimmer 7s ease-in-out infinite; }
+@keyframes shimmer { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+
+/* Infinite technology marquee */
+.marquee { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Slow drifting background orbs */
+@keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(30px, -24px, 0) scale(1.08); } }
+.orb { animation: drift 14s ease-in-out infinite; }
+.orb-slow { animation: drift 20s ease-in-out infinite reverse; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Page-change transition (see app/template.tsx). Reduced-motion users get none (rule above). */
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-.page-enter { animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-/* ---- Scroll reveal (components/ui/Reveal.tsx) ----
-   Only active with JavaScript + no reduced-motion preference, so content is never left hidden. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
-    --rx: 0px;
-    --ry: 0px;
-    --rs: 1;
-    opacity: 0;
-    transform: translate3d(var(--rx), var(--ry), 0) scale(var(--rs));
-    transition:
-      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0ms),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0ms);
-  }
-  [data-reveal="up"] { --ry: 40px; }
-  [data-reveal="down"] { --ry: -40px; }
-  [data-reveal="left"] { --rx: -56px; }
-  [data-reveal="right"] { --rx: 56px; }
-  [data-reveal="zoom"] { --rs: 0.94; --ry: 20px; }
-  [data-reveal][data-visible] { opacity: 1; transform: none; }
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 767px) {
-  [data-reveal="left"] { --rx: -24px; }
-  [data-reveal="right"] { --rx: 24px; }
-  [data-reveal="up"] { --ry: 28px; }
+  .marquee { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee [aria-hidden="true"] { display: none; }
+  .text-shimmer, .orb, .orb-slow { animation: none; }
+  .tilt { transform: none; }
 }

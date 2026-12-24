@@ -9,11 +9,11 @@ export function StatusBadge({ project, className }: { project: Pick<Project, "st
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold shadow-sm",
-        live ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-slate-300 bg-slate-100 text-slate-700",
+        live ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-line bg-card text-muted",
         className,
       )}
     >
-      {live ? <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" /> : <Lock className="size-3" aria-hidden="true" />}
+      {live ? <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> : <Lock className="size-3" aria-hidden="true" />}
       {project.statusLabel}
     </span>
   );

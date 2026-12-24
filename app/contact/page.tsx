@@ -35,14 +35,14 @@ export default function ContactPage() {
             <h2 id="details-heading" className="text-xl font-bold">Contact details</h2>
             <ul className="mt-6 space-y-5 text-sm">
               <li className="flex items-start gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-sm"><Mail className="size-5" aria-hidden="true" /></span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card text-brand shadow-sm"><Mail className="size-5" aria-hidden="true" /></span>
                 <div className="min-w-0">
                   <p className="text-muted">Email</p>
                   <a href={`mailto:${siteConfig.email}`} className="break-all font-semibold text-ink hover:text-brand">{siteConfig.email}</a>
                 </div>
               </li>
               <li className="flex items-start gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-sm"><MessageCircle className="size-5" aria-hidden="true" /></span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card text-brand shadow-sm"><MessageCircle className="size-5" aria-hidden="true" /></span>
                 <div>
                   <p className="text-muted">WhatsApp</p>
                   {whatsapp ? (

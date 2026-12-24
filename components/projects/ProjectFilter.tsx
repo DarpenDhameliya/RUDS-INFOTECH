@@ -28,7 +28,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
               onClick={() => setActive(f.key)}
               className={cn(
                 "shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors",
-                pressed ? "border-brand bg-brand text-white shadow-md shadow-brand/20" : "border-line bg-white text-muted hover:border-brand/40 hover:text-brand",
+                pressed ? "border-brand-solid bg-brand-solid text-on-brand shadow-md shadow-brand/20" : "border-line bg-card text-muted hover:border-brand/40 hover:text-brand",
               )}
             >
               {f.label}
@@ -58,7 +58,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
         ) : matches.length > 0 ? (
           <ProjectGrid projects={matches} />
         ) : (
-          <p className="rounded-3xl border border-dashed border-line bg-white p-12 text-center text-muted">No projects in this category yet.</p>
+          <p className="rounded-3xl border border-dashed border-line bg-card p-12 text-center text-muted">No projects in this category yet.</p>
         )}
       </div>
     </div>

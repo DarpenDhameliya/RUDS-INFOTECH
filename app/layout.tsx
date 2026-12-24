@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { ScrollProgress } from "@/components/effects/ScrollProgress";
 import { siteConfig } from "@/data/site-config";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { Navbar } from "@/components/layout/Navbar";
@@ -52,9 +53,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
+        <ScrollProgress />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand-solid focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-on-brand"
         >
           Skip to content
         </a>

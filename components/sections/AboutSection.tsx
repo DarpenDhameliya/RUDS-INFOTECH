@@ -36,7 +36,7 @@ export function AboutSection() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift">
             <Image src={aboutStudio.image.src} alt={aboutStudio.image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
-          <div className="absolute inset-x-4 bottom-0 grid gap-3 rounded-2xl border border-line bg-white/95 p-4 shadow-card backdrop-blur sm:inset-x-8 sm:grid-cols-2">
+          <div className="absolute inset-x-4 bottom-0 grid gap-3 rounded-2xl border border-line bg-card/95 p-4 shadow-card backdrop-blur sm:inset-x-8 sm:grid-cols-2">
             {aboutStudio.capabilities.map((c) => (
               <div key={c.title} className="flex items-center gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">

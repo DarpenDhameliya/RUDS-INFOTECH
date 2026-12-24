@@ -18,7 +18,7 @@ export function FAQSection() {
       <div className="mx-auto mt-12 max-w-3xl space-y-4">
         {faqs.map((f, i) => (
           <Reveal key={f.question} direction="up" delay={i * 80}>
-          <details name="faq" open={i === 0} className="group rounded-2xl border border-line bg-white shadow-card transition-colors open:border-brand/30">
+          <details name="faq" open={i === 0} className="group rounded-2xl border border-line bg-card shadow-card transition-colors open:border-brand/30">
             <summary className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-5 text-left text-base font-semibold text-ink sm:px-7 sm:text-lg">
               {f.question}
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface text-brand transition-transform duration-200 group-open:rotate-45">

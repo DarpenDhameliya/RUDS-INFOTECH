@@ -8,7 +8,7 @@ import { StatusBadge } from "@/components/projects/StatusBadge";
 export function ProjectCard({ project }: { project: Project }) {
   const href = `/work/${project.slug}`;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lift">
       <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block overflow-hidden">
         <div className="transition duration-500 group-hover:scale-[1.03]">
           <ProjectMedia project={project} />

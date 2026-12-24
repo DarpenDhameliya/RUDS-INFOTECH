@@ -16,11 +16,11 @@ export function FinalCTA({
   secondary?: { label: string; href: string } | null;
 }) {
   return (
-    <section aria-labelledby="cta-heading" className="bg-white py-16 sm:py-20">
+    <section aria-labelledby="cta-heading" className="py-16 sm:py-20">
       <Container>
-        <Reveal direction="zoom" className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-indigo-600 to-accent px-6 py-16 text-center text-white sm:px-12 sm:py-20">
-          <div aria-hidden="true" className="absolute -left-20 -top-20 size-72 rounded-full bg-white/10 blur-2xl" />
-          <div aria-hidden="true" className="absolute -bottom-24 -right-16 size-80 rounded-full bg-white/10 blur-2xl" />
+        <Reveal direction="zoom" className="relative overflow-hidden rounded-[2rem] border border-brand/25 bg-gradient-to-br from-brand-solid/35 via-deep to-deep shadow-lift px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+          <div aria-hidden="true" className="orb absolute -left-20 -top-20 size-72 rounded-full bg-brand/25 blur-3xl" />
+          <div aria-hidden="true" className="orb-slow absolute -bottom-24 -right-16 size-80 rounded-full bg-amber-600/20 blur-3xl" />
           <div className="relative mx-auto max-w-2xl">
             <h2 id="cta-heading" className="text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{title}</h2>
             <p className="mt-5 text-pretty text-base leading-relaxed text-white/85 sm:text-lg">{description}</p>

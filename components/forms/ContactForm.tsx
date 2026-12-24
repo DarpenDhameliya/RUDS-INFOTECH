@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const fieldClass =
-  "w-full rounded-xl border bg-white px-4 py-3 text-base text-ink shadow-sm transition-colors placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10";
+  "w-full rounded-xl border bg-card px-4 py-3 text-base text-ink shadow-sm transition-colors placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10";
 
 function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: React.ReactNode }) {
   return (
@@ -59,7 +59,7 @@ export function ContactForm() {
       <div role="status" className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 sm:p-10">
         <CheckCircle2 className="size-10 text-emerald-600" aria-hidden="true" />
         <h2 className="mt-4 text-2xl font-bold text-ink">Thank you — inquiry sent</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
+        <p className="mt-3 leading-relaxed text-muted">
           We have received your project inquiry and sent a confirmation to <strong>{values.email}</strong>. Our team will get back to you soon.
         </p>
         <Button
@@ -80,7 +80,7 @@ export function ContactForm() {
   const border = (id: keyof InquiryValues) => (errors[id] ? "border-red-400" : "border-line");
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-10">
+    <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-card p-6 shadow-card sm:p-10">
       <div className="grid gap-6 sm:grid-cols-2">
         {/* Honeypot: hidden from people, bots fill it in. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={values.website ?? ""} onChange={(e) => update("website", e.target.value)} />
@@ -119,7 +119,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-700">Something went wrong. Please try again.</p>
+        <p role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">Something went wrong. Please try again.</p>
       )}
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

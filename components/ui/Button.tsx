@@ -8,10 +8,10 @@ const base =
   "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-white shadow-lg shadow-brand/25 hover:-translate-y-0.5 hover:bg-brand-dark",
-  secondary: "border border-line bg-white text-ink hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand",
-  light: "bg-white text-brand hover:-translate-y-0.5 hover:bg-white/90",
-  ghost: "text-brand hover:text-brand-dark",
+  primary: "bg-gradient-to-r from-brand-solid to-accent-deep text-on-brand shadow-lg shadow-brand-solid/30 hover:-translate-y-0.5 hover:brightness-110",
+  secondary: "border border-line bg-card text-ink hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand",
+  light: "bg-gradient-to-r from-brand-solid to-accent-deep text-on-brand shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:brightness-110",
+  ghost: "text-brand hover:text-accent",
 };
 
 type Common = { variant?: Variant; arrow?: boolean; className?: string; children: React.ReactNode };

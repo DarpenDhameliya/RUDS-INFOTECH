@@ -7,7 +7,6 @@ import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { Logo } from "@/components/layout/Logo";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string) {
@@ -36,13 +35,13 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || open ? "border-b border-line/70 bg-white/90 shadow-sm backdrop-blur-lg" : "border-b border-transparent bg-transparent",
-      )}
-    >
-      <Container className="flex h-16 items-center justify-between sm:h-20">
+    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+      <div
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border px-3 py-2 backdrop-blur-xl transition-all duration-300 sm:px-5 sm:py-2.5",
+          scrolled || open ? "border-line bg-page/85 shadow-lg shadow-black/15" : "border-line/70 bg-page/55",
+        )}
+      >
         <Logo />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -55,7 +54,7 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  active ? "bg-brand/10 text-brand" : "text-muted hover:text-ink",
+                  active ? "bg-ink/[0.07] text-ink" : "text-muted hover:bg-ink/[0.05] hover:text-ink",
                 )}
               >
                 {item.label}
@@ -64,13 +63,13 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ButtonLink href={siteConfig.cta.href} className="hidden !px-5 !py-2.5 sm:inline-flex">
             {siteConfig.cta.label}
           </ButtonLink>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-card text-ink lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -79,32 +78,27 @@ export function Navbar() {
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
-      </Container>
+      </div>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-white lg:hidden">
-        <Container className="flex flex-col gap-1 py-4">
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {siteConfig.navigation.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "rounded-xl px-4 py-3 text-base font-medium",
-                    active ? "bg-brand/10 text-brand" : "text-ink hover:bg-surface",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-          <ButtonLink href={siteConfig.cta.href} className="mt-3 w-full">
-            {siteConfig.cta.label}
-          </ButtonLink>
-        </Container>
+      <div id="mobile-menu" hidden={!open} className="mx-auto mt-2 max-w-7xl rounded-3xl border border-line bg-card p-3 shadow-lg shadow-black/20 lg:hidden">
+        <nav aria-label="Mobile" className="flex flex-col gap-1">
+          {siteConfig.navigation.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn("rounded-2xl px-4 py-3 text-base font-medium", active ? "bg-ink/[0.07] text-ink" : "text-muted hover:bg-ink/[0.05] hover:text-ink")}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <ButtonLink href={siteConfig.cta.href} className="mt-3 w-full">
+          {siteConfig.cta.label}
+        </ButtonLink>
       </div>
     </header>
   );

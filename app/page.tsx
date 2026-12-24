@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/data/site-config";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TechnologySection } from "@/components/sections/TechnologySection";
+import { StatsBand } from "@/components/sections/StatsBand";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
@@ -27,6 +28,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TechnologySection />
+      <StatsBand />
       <ServicesSection />
       <FeaturedProjects />
       <WhyChooseUs />

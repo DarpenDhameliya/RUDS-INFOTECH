@@ -18,7 +18,7 @@ export function SkillsSection({ tone = "white" }: { tone?: "white" | "surface" }
         {skillCategories.map((c, ci) => {
           const items = c.items.filter((i) => i.verified !== false);
           return (
-            <Reveal key={c.category} direction={(["left", "up", "right"] as const)[ci % 3]} delay={(ci % 3) * 120} className="rounded-3xl border border-line bg-white p-7 shadow-card">
+            <Reveal key={c.category} direction={(["left", "up", "right"] as const)[ci % 3]} delay={(ci % 3) * 120} className="rounded-3xl border border-line bg-card p-7 shadow-card">
               <div className="flex items-center gap-3">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand/10 to-accent/10 text-brand">
                   <Icon name={c.icon} className="size-5" />

@@ -17,8 +17,7 @@ const tagPositions = [
 
 export function HeroVisual() {
   return (
-    <div className="relative mx-auto aspect-[5/4] w-full max-w-[600px]" role="img" aria-label="Illustration of a web dashboard on a laptop and an API code panel">
-      <div aria-hidden="true" className="absolute inset-[6%] rounded-full bg-gradient-to-br from-brand/25 via-accent/15 to-transparent blur-3xl" />
+    <div className="theme-light relative mx-auto aspect-[5/4] w-full max-w-[600px]" role="img" aria-label="Illustration of a web dashboard on a laptop and an API code panel">
       <div aria-hidden="true" className="absolute right-[6%] top-[14%] size-24 rounded-3xl border border-brand/20 bg-brand/5 rotate-12" />
       <div aria-hidden="true" className="absolute bottom-[14%] left-[14%] size-16 rounded-full border border-accent/25" />
 
@@ -59,13 +58,13 @@ export function HeroVisual() {
         <div className="rounded-2xl border border-slate-700 bg-slate-900 p-[6%] shadow-2xl shadow-brand/30">
           <div className="flex gap-1.5">
             <span className="size-2 rounded-full bg-red-400" />
-            <span className="size-2 rounded-full bg-amber-400" />
+            <span className="size-2 rounded-full bg-teal-400" />
             <span className="size-2 rounded-full bg-emerald-400" />
           </div>
           <div className="mt-[8%] space-y-[7%]">
             <div className="h-1.5 w-1/3 rounded bg-emerald-400/80" />
             <div className="h-1.5 w-3/4 rounded bg-slate-600" />
-            <div className="ml-[8%] h-1.5 w-1/2 rounded bg-indigo-400/80" />
+            <div className="ml-[8%] h-1.5 w-1/2 rounded bg-teal-400/80" />
             <div className="ml-[8%] h-1.5 w-2/3 rounded bg-slate-600" />
             <div className="h-1.5 w-1/4 rounded bg-emerald-400/80" />
           </div>

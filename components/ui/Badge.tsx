@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 type Tone = "neutral" | "brand" | "demo";
 
 const tones: Record<Tone, string> = {
-  neutral: "border-line bg-white text-muted",
+  neutral: "border-line bg-card text-muted",
   brand: "border-brand/15 bg-brand/5 text-brand",
   demo: "border-amber-200 bg-amber-50 text-amber-800",
 };
