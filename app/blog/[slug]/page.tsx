@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return { title: "Post Not Found" };
-  return buildMetadata({ title: post.title, description: post.description, path: `/blog/${post.slug}`, type: "article" });
+  return buildMetadata({ title: post.metaTitle ?? post.title, absoluteTitle: true, description: post.description, path: `/blog/${post.slug}`, type: "article" });
 }
 
 export default function PostPage({ params }: Props) {

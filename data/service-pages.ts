@@ -25,7 +25,7 @@ export type ServicePageContent = {
 
 export const servicePages: Record<string, ServicePageContent> = {
   "website-development": {
-    metaTitle: "Website Development Services | Responsive, SEO-Friendly Websites",
+    metaTitle: "Website Development Services",
     metaDescription:
       "Custom website development with React.js and Next.js: responsive, fast, search-friendly business websites. Process, pricing approach and FAQs.",
     intro: [
@@ -75,7 +75,7 @@ export const servicePages: Record<string, ServicePageContent> = {
   },
 
   "custom-web-application-development": {
-    metaTitle: "Custom Web Application Development | Portals, Dashboards, Management Systems",
+    metaTitle: "Custom Web Application Development",
     metaDescription:
       "Custom web application development: customer portals, admin dashboards and workflow systems with React.js, Node.js and PostgreSQL or MongoDB.",
     intro: [
@@ -125,7 +125,7 @@ export const servicePages: Record<string, ServicePageContent> = {
   },
 
   "ecommerce-development": {
-    metaTitle: "E-commerce Development Services | Custom Online Stores with Razorpay",
+    metaTitle: "E-commerce Development Services",
     metaDescription:
       "Custom e-commerce development with Next.js, Node.js and MongoDB: catalogues, checkout, inventory, admin dashboards and Razorpay payments.",
     intro: [
@@ -176,7 +176,7 @@ export const servicePages: Record<string, ServicePageContent> = {
   },
 
   "backend-and-api-development": {
-    metaTitle: "Backend & API Development | Node.js, Express.js, REST APIs",
+    metaTitle: "Backend & API Development Services",
     metaDescription:
       "Backend and REST API development with Node.js and Express.js: secure authentication, database design and third-party integrations.",
     intro: [
@@ -227,7 +227,7 @@ export const servicePages: Record<string, ServicePageContent> = {
   },
 
   "business-software-solutions": {
-    metaTitle: "Business Software Solutions | Custom Management Systems & Workflow Tools",
+    metaTitle: "Business Software Solutions",
     metaDescription:
       "Custom business software: management systems, workflow tools and reporting built around your processes with React.js, Node.js and PostgreSQL.",
     intro: [
@@ -278,7 +278,7 @@ export const servicePages: Record<string, ServicePageContent> = {
   },
 
   "application-maintenance-and-support": {
-    metaTitle: "Application Maintenance & Support | Bug Fixes, Updates, Server Setup",
+    metaTitle: "Application Maintenance & Support",
     metaDescription:
       "Application maintenance and support: bug fixes, new features, integrations, and Linux, Nginx, PM2 and SSL server setup for web apps.",
     intro: [
@@ -329,7 +329,7 @@ export const servicePages: Record<string, ServicePageContent> = {
   },
 
   "frontend-development": {
-    metaTitle: "Frontend Development Services | React.js, Next.js & Redux",
+    metaTitle: "Frontend Development (React & Next.js)",
     metaDescription:
       "Frontend development with React.js, Next.js and Redux: component-based, responsive, accessible interfaces that integrate cleanly with your REST APIs.",
     intro: [
@@ -380,7 +380,7 @@ export const servicePages: Record<string, ServicePageContent> = {
   },
 
   "database-design-and-integration": {
-    metaTitle: "Database Design & Integration | MongoDB, PostgreSQL, MySQL",
+    metaTitle: "Database Design & Integration",
     metaDescription:
       "Database design and integration with MongoDB, PostgreSQL and MySQL: schema design, index optimisation, SQL views and backend integration.",
     intro: [

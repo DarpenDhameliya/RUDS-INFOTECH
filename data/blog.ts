@@ -14,6 +14,8 @@ export type PostBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  /** <title> tag, no brand suffix (keep under 60 characters). Defaults to `title`. */
+  metaTitle?: string;
   /** Meta description / card text (aim for ~150 characters). */
   description: string;
   category: string;
@@ -31,6 +33,7 @@ const ul = (...items: string[]): PostBlock => ({ type: "ul", items });
 export const posts: BlogPost[] = [
   {
     slug: "how-much-does-a-business-website-cost",
+    metaTitle: "How Much Does a Business Website Cost?",
     title: "How Much Does a Business Website Cost? What Actually Drives the Price",
     description:
       "There is no single price for a business website. Learn what drives development cost, what a quote should include and how to compare offers.",
@@ -70,6 +73,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "custom-software-vs-off-the-shelf",
+    metaTitle: "Custom Software vs Off-the-Shelf: How to Decide",
     title: "Custom Software vs Off-the-Shelf: How to Decide for Your Business",
     description:
       "Buy ready-made software or build custom? A practical framework for comparing cost, fit, flexibility and long-term ownership.",
@@ -107,6 +111,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "nextjs-for-business-websites",
+    metaTitle: "Why We Use Next.js for Business Websites",
     title: "Why We Use Next.js for Business Websites",
     description:
       "What Next.js is, how it helps with speed and SEO, and when a business website should use it instead of a plain React app or a template.",
@@ -143,6 +148,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "how-to-choose-a-web-development-company",
+    metaTitle: "How to Choose a Web Development Company",
     title: "How to Choose a Web Development Company: A Practical Checklist",
     description:
       "Eight things to check before hiring a web development company: relevant work, communication, process, ownership, support and the red flags to avoid.",
@@ -184,6 +190,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "postgresql-vs-mongodb",
+    metaTitle: "PostgreSQL vs MongoDB: Which Should You Use?",
     title: "PostgreSQL vs MongoDB: Which Database Should Your Application Use?",
     description:
       "A plain-English comparison of PostgreSQL and MongoDB: how each stores data, where each shines and how to choose for your web application.",
@@ -225,6 +232,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "why-website-maintenance-matters",
+    metaTitle: "Why Website Maintenance Matters After Launch",
     title: "Why Website and Application Maintenance Matters After Launch",
     description:
       "Launching is only the start. What website and application maintenance includes, what skipping it risks and how to plan support.",
