@@ -70,7 +70,7 @@ export const termsDocument: LegalDocument = {
   description: `The terms that apply when you use the ${name} website and when you enquire about our software development services.`,
   seo: {
     title: "Terms & Conditions",
-    description: `Read the Terms & Conditions for using the ${name} website and engaging our software development, web application, e-commerce and IT services.`,
+    description: `Terms & Conditions for using the ${name} website and engaging our software development, web application and IT services.`,
   },
   intro: `These Terms & Conditions explain the rules for using the ${name} website and the general basis on which we handle enquiries and quotations for our services. Please read them carefully.`,
   sections: [
@@ -307,7 +307,7 @@ export const privacyDocument: LegalDocument = {
   description: `How ${name} collects, uses and protects the personal information you share through this website.`,
   seo: {
     title: "Privacy Policy",
-    description: `Learn how ${name} collects, uses, stores and protects personal information submitted through our website and enquiry form, and how to exercise your privacy rights.`,
+    description: `How ${name} collects, uses and protects personal information from our website and enquiry form, and how to exercise your privacy rights.`,
   },
   intro: `Your privacy matters to us. This Privacy Policy explains what personal information ${name} collects through this website, why we collect it, how we handle it and what choices you have.`,
   sections: [

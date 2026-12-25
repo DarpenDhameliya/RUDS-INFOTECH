@@ -22,7 +22,7 @@ export function StatsBand() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-8 gap-y-12 px-6 sm:px-8 lg:grid-cols-4 lg:px-10">
         {stats.map((s, i) => (
           <Reveal key={s.label} direction="up" delay={i * 100} className="text-left lg:text-center">
-            <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-white/55">{s.label}</p>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/55">{s.label}</p>
             <p className="mt-3 text-4xl font-medium tracking-tight text-white sm:text-[2.75rem]">{s.value}</p>
             <p className="mt-3 text-xs leading-snug text-white/55 sm:text-sm">{s.caption}</p>
           </Reveal>

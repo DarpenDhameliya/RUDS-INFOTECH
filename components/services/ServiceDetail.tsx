@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import type { Service } from "@/data/services";
 import { Badge } from "@/components/ui/Badge";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Container";
@@ -38,8 +39,9 @@ export function ServiceDetail({ service, reverse, tone }: { service: Service; re
             ))}
           </ul>
 
-          <div className="mt-8">
-            <ButtonLink href="/contact" arrow>Discuss This Service</ButtonLink>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ButtonLink href={`/services/${service.slug}`} arrow>Read the Full Guide</ButtonLink>
+            <Link href="/contact" className="text-sm font-semibold text-brand hover:underline">Discuss this service</Link>
           </div>
         </Reveal>
 

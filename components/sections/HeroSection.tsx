@@ -14,7 +14,7 @@ export function HeroSection() {
       <div aria-hidden="true" className="bg-grid absolute inset-0" />
       <Container className="relative">
         <Reveal direction="up" className="mx-auto flex max-w-5xl flex-col items-center text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-card px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-brand shadow-sm sm:text-xs">
+          <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-card px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-brand shadow-sm sm:text-xs">
             <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
             {hero.eyebrow}
           </p>

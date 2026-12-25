@@ -16,7 +16,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Us — Your Technology Partner",
-  description: `${siteConfig.brandName} combines technical expertise, thoughtful planning and practical development to build reliable, scalable and easy-to-use digital products for businesses.`,
+  description: `${siteConfig.brandName} builds reliable, scalable, easy-to-use digital products for businesses, combining technical expertise and practical planning.`,
   path: "/about",
 });
 

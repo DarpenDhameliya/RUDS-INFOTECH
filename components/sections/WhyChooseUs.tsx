@@ -18,7 +18,7 @@ export function WhyChooseUs() {
           <Reveal as="li" key={item.title} direction={i % 2 === 0 ? "left" : "right"} delay={Math.floor(i / 2) * 120} className="flex gap-5">
             <div className="relative flex size-14 shrink-0 items-center justify-center rounded-2xl bg-card text-brand shadow-card ring-1 ring-line">
               <Icon name={item.icon} className="size-6" />
-              <span className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-brand-solid text-[0.65rem] font-bold text-on-brand">
+              <span className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-brand-solid text-xs font-bold text-on-brand">
                 {i + 1}
               </span>
             </div>

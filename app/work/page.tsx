@@ -10,7 +10,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export const metadata: Metadata = buildMetadata({
   title: "Our Work — Project Case Studies",
   description:
-    "Explore selected software projects: a claims management SaaS, business websites, an examination platform, a property management application and a gaming website.",
+    "Explore selected software projects: a claims SaaS, business websites and full-stack platforms built with React.js, Next.js and Node.js.",
   path: "/work",
 });
 

@@ -260,7 +260,7 @@ export function ProjectVisual({
     >
       <Visual kind={kind} />
       {showLabel && (
-        <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-2.5 py-1 text-[0.65rem] font-medium text-slate-600 shadow-sm backdrop-blur">
+        <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur">
           Illustrative mockup
         </span>
       )}

@@ -10,7 +10,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export const metadata: Metadata = buildMetadata({
   title: "Software Development Services",
   description:
-    "Website development services, custom web application development, e-commerce development, backend and API development, business software solutions, frontend development and database design.",
+    "Website development, custom web applications, e-commerce, backend and API development, business software and database design from Rud's Infotech.",
   path: "/services",
 });
 

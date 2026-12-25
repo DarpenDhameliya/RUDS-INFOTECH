@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     template: siteConfig.seo.titleTemplate,
   },
   description: siteConfig.seo.defaultDescription,
-  keywords: [...siteConfig.seo.keywords],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

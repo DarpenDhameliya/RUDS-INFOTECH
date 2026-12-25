@@ -4,8 +4,8 @@ import { unsplash, type ImageAsset } from "@/lib/utils";
 
 export const hero = {
   eyebrow: "SOFTWARE DEVELOPMENT & DIGITAL SOLUTIONS",
-  headingLead: "We Build Digital Solutions",
-  headingAccent: "That Move Businesses Forward.",
+  headingLead: "Software Development That",
+  headingAccent: "Moves Businesses Forward.",
   description:
     "From modern business websites to powerful web applications and custom software, we help businesses transform their ideas into scalable, reliable and high-performing digital experiences.",
   primaryCta: { label: "Start Your Project", href: "/contact" },

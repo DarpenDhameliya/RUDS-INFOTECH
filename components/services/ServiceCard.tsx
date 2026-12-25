@@ -27,7 +27,7 @@ export function ServiceCard({ slug, title, description, icon, technologies, imag
           ))}
         </ul>
         <Link
-          href={`/services#${slug}`}
+          href={`/services/${slug}`}
           className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand after:absolute after:inset-0 after:rounded-3xl"
         >
           Learn More<span className="sr-only"> about {title}</span>

@@ -143,6 +143,33 @@ export function ProjectDetails({ project }: { project: Project }) {
         </Section>
       ))}
 
+      {/* Verified results + client quote: rendered only when real data is provided in data/projects.ts */}
+      {!!project.results?.length && (
+        <Section labelledBy="results-heading" className="!py-14 sm:!py-16">
+          <h2 id="results-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Results</h2>
+          <dl className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {project.results.map((r) => (
+              <div key={r.label} className="rounded-3xl border border-line bg-card p-6 shadow-card">
+                <dt className="text-sm text-muted">{r.label}</dt>
+                <dd className="mt-2 text-4xl font-extrabold tracking-tight text-brand">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      )}
+      {project.testimonial && (
+        <Section tone="surface" labelledBy="quote-heading" className="!py-14 sm:!py-16">
+          <h2 id="quote-heading" className="sr-only">Client feedback</h2>
+          <figure className="mx-auto max-w-3xl text-center">
+            <blockquote className="text-balance text-2xl font-medium leading-snug text-ink sm:text-3xl">“{project.testimonial.quote}”</blockquote>
+            <figcaption className="mt-5 text-sm text-muted">
+              <span className="font-semibold text-ink">{project.testimonial.name}</span>
+              {project.testimonial.role ? ", " + project.testimonial.role : ""}
+            </figcaption>
+          </figure>
+        </Section>
+      )}
+
       {/* Visuals */}
       {!!project.gallery?.length && (
       <Section labelledBy="visuals-heading">

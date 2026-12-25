@@ -11,7 +11,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us — Start Your Project",
   description:
-    "Tell us about your website, web application or custom software project. Request a quote for website development, full-stack applications, e-commerce or MVP development.",
+    "Tell us about your website, web application or custom software project and get a clear, practical response from Rud's Infotech.",
   path: "/contact",
 });
 
