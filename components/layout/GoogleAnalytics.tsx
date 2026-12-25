@@ -5,7 +5,7 @@ import Script from "next/script";
  * so local development is never counted.
  */
 export function GoogleAnalytics() {
-  const id = process.env.NEXT_PUBLIC_GA_ID;
+  const id = process.env.NEXT_PUBLIC_GA_ID || 'G-WLD46SC2YE';
   if (!id || !/^G-[A-Z0-9]+$/.test(id)) return null;
   return (
     <>
