@@ -7,6 +7,7 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
+import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
 import { JsonLd } from "@/components/ui/JsonLd";
 
 const geistSans = Geist({
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1">{children}</main>
         <Footer />
         <BackToTop />
+        <GoogleAnalytics />
       </body>
     </html>
   );

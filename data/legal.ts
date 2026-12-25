@@ -13,7 +13,9 @@ import { siteConfig } from "@/data/site-config";
  *    service needed, estimated budget, expected timeline, project description (optional).
  *  - On submit, the server emails the enquiry to the business inbox and a confirmation to the sender,
  *    through an SMTP email service (configured in .env; currently Gmail SMTP). Nothing is stored in a database.
- *  - No analytics, advertising, tracking pixels or third-party scripts; the site sets no cookies and uses
+ *  - Google Analytics 4 (Google tag) is loaded when NEXT_PUBLIC_GA_ID is set; it sets analytics cookies.
+ *    No advertising or tracking pixels. Fonts are self-hosted.
+ *  - (older note) the site sets no other cookies and uses
  *    no localStorage. Fonts are self-hosted at build time (next/font). Images are served from this site.
  *  - Outbound links: WhatsApp click-to-chat, the business email, and the live websites of showcased projects.
  *  - Hosted on Vercel (from the site address).
@@ -22,7 +24,7 @@ import { siteConfig } from "@/data/site-config";
 
 export const legalConfig = {
   /** ISO date. Change it whenever you edit either document. */
-  lastUpdated: "2026-12-24",
+  lastUpdated: "2026-12-25",
 
   /**
    * OWNER TO CONFIRM — city/state whose courts should hear disputes, e.g. "Surat, Gujarat".
@@ -358,16 +360,16 @@ export const privacyDocument: LegalDocument = {
       title: "Automatically Collected Information",
       blocks: [
         p("This website is hosted on Vercel. Like most hosting platforms, the hosting provider may automatically process technical request data, such as your IP address, browser and device type, the pages requested and the date and time of the request. This is used to deliver the website, keep it secure and diagnose problems."),
-        p("We do not use this information to identify you personally, and we have not added any analytics, advertising or profiling tools to this website."),
+        p("We do not use this information to identify you personally, and we do not use advertising or profiling tools. We use Google Analytics to understand how the website is used (see “Cookies and Similar Technologies”)."),
       ],
     },
     {
       id: "cookies",
       title: "Cookies and Similar Technologies",
       blocks: [
-        p("At the time this Policy was last updated, this website does not set analytics, advertising or tracking cookies, and it does not use third-party tracking scripts or pixels. Fonts and images are served as part of the website itself."),
+        p("This website uses Google Analytics, a web analytics service from Google, which sets cookies and collects information such as pages viewed, approximate location, browser and device type, and how you arrive at the site. We use it only to understand and improve the website. It is not used for advertising by us. You can block or delete cookies in your browser settings, or use Google’s opt-out browser add-on (tools.google.com/dlpage/gaoptout). Fonts and images are served as part of the website itself."),
         p("Your browser, or the hosting platform, may use strictly necessary technical mechanisms to load pages and keep the website secure. You can control or delete cookies in your browser settings."),
-        p("If we add analytics or similar technologies in future, we will update this Policy and, where the law requires, ask for your consent first."),
+        p("If we add other tracking technologies in future, we will update this Policy and, where the law requires, ask for your consent first."),
       ],
     },
     {
@@ -415,6 +417,7 @@ export const privacyDocument: LegalDocument = {
         p("This website relies on, or links to, the following third parties, each with its own privacy practices:"),
         ul(
           "Vercel, which hosts the website",
+          "Google Analytics (Google), which provides website usage statistics",
           "our email service provider, through which enquiry and confirmation emails are sent and received (currently Google’s Gmail service)",
           "WhatsApp, if you choose to message us through the WhatsApp link on this website; your messages are then handled under WhatsApp’s terms and privacy policy, and we will see the number and messages you send",
         ),
