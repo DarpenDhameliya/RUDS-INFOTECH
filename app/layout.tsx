@@ -23,6 +23,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
+  verification: { google: "uSW3eoQBvEgUeDYdkn3MfddA5XMEvP3J3k40byFTpiI" },
   applicationName: siteConfig.studioName,
   authors: [{ name: siteConfig.brandName, url: siteConfig.siteUrl }],
   creator: siteConfig.brandName,
